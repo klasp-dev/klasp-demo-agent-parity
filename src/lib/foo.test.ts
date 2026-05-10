@@ -7,6 +7,6 @@ describe('splitEvery', () => {
   });
 
   it('handles uneven split', () => {
-    expect(splitEvery([1, 2, 3], 2)).toHaveLength(2);
+    expect(splitEvery([1, 2, 3], 2)).toHaveLength(3);
   });
 });

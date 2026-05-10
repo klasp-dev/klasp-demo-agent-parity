@@ -1,7 +1,7 @@
+import { chunk } from 'lodash';
+
 export function splitEvery<T>(arr: T[], n: number): T[][] {
-  const result: T[][] = [];
-  for (let i = 0; i < arr.length; i += n) {
-    result.push(arr.slice(i, i + n));
-  }
-  return result;
+  return chunk(arr, n);
 }
+
+const unusedVar = 42;
