@@ -1,0 +1,29 @@
+version = 1
+
+[gate]
+agents = ["claude_code", "codex"]
+policy = "any_fail"
+
+[[checks]]
+name = "tsc"
+triggers = [{ on = ["commit"] }]
+timeout_secs = 60
+[checks.source]
+type = "shell"
+command = "npx tsc --noEmit"
+
+[[checks]]
+name = "eslint"
+triggers = [{ on = ["commit"] }]
+timeout_secs = 60
+[checks.source]
+type = "shell"
+command = "npx eslint src/"
+
+[[checks]]
+name = "vitest"
+triggers = [{ on = ["commit", "push"] }]
+timeout_secs = 60
+[checks.source]
+type = "shell"
+command = "npx vitest run"
